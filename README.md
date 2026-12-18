@@ -12,6 +12,7 @@ Run `python3 -m http.server 8080 --bind 127.0.0.1` from this directory, then ope
 
 ## Credits
 
+- [IT Ledger](https://github.com/ORange11em/-Income-and-expenditure-system/tree/ff4f69b469bdea036c02e414f3368007fa3c30f0) screenshots show the original interface from commit `ff4f69b` running locally with a temporary SQLite database and 12 fictional transactions. They illustrate the prototype and do not represent an institution’s financial records.
 - The [Inpatient Reporting showcase](https://github.com/ORange11em/inpatient-report-showcase) provides the three screenshots with synthetic data. See the [MIT notice](assets/reports/LICENSE.txt).
 - The hand and voxel landscape are illustrations created for this portfolio.
 - [DM Sans](assets/fonts/dmsans-license.txt) and [Noto Sans Thai](assets/fonts/notosansthai-license.txt) are hosted locally under the SIL Open Font License.

@@ -89,7 +89,27 @@ function motionStudy() {
 motionStudy();
 
 const projects = {
+  ledger: {
+    folder: 'ledger',
+    ratio: '1280/850',
+    imageContext: [' with sample income and expenses', ' แสดงข้อมูลรายรับและรายจ่ายสมมติ'],
+    images: [
+      ['overview.png', 'Overview', 'ภาพรวม'],
+      ['dark.png', 'Add expense', 'บันทึกรายจ่าย'],
+      ['transactions.png', 'Ledger', 'รายการ']
+    ],
+    stack: 'JavaScript · Node.js · PostgreSQL · Electron · SQLite',
+    copy: [
+      ['IT Ledger is a Thai-language prototype for tracking an IT department’s income and expenses. The dashboard shows the balance and breaks down spending by category.',
+       'IT Ledger เป็นระบบต้นแบบสำหรับบันทึกรายรับและรายจ่ายของแผนก IT หน้าสรุปแสดงยอดคงเหลือและกราฟรายจ่ายแยกตามหมวดหมู่'],
+      ['Filter by month, search transactions or export a CSV. These screenshots show the app running locally with 12 fictional entries.',
+       'เลือกดูยอดรายเดือน ค้นหารายการ และส่งออกเป็น CSV ได้ ภาพหน้าจอมาจากการรันโปรแกรมในเครื่องด้วยข้อมูลสมมติ 12 รายการ']
+    ]
+  },
   inpatient: {
+    folder: 'reports',
+    ratio: '1440/1000',
+    imageContext: [' with synthetic ward data',' แสดงข้อมูลหอผู้ป่วยสมมติ'],
     images: [
       ['02-home-dashboard.png', 'Dashboard', 'หน้าหลัก'],
       ['04-reports.png', 'Reports', 'รายงาน'],
@@ -140,16 +160,17 @@ function showProject(link) {
   one('#source').href = link.href;
   one('#release').hidden = key !== 'feoc';
   choices.replaceChildren();
-  choices.hidden = !entry.images;
+  one('#screenshots').hidden = !entry.images;
   if (entry.images) {
-    viewer.style.aspectRatio='1440/1000';
+    viewer.style.aspectRatio=entry.ratio;
     for (const [filename,en,th] of entry.images) {
       const button = document.createElement('button');
       button.textContent=text(en,th);
       button.addEventListener('click',()=>{
         for (const el of choices.children) el.setAttribute('aria-pressed',String(el===button));
-        viewer.src='assets/reports/'+filename;
-        viewer.alt=button.textContent+text(' with synthetic ward data',' แสดงข้อมูลหอผู้ป่วยสมมติ');
+        viewer.src='assets/'+entry.folder+'/'+filename;
+        viewer.alt=button.textContent+text(...entry.imageContext);
+        one('#full-size').href=viewer.src;
       });
       choices.append(button);
     }
