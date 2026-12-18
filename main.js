@@ -1,0 +1,208 @@
+const one = selector => document.querySelector(selector);
+const root = document.documentElement;
+const lang = one('#language');
+const theme = one('#theme');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const bilingual = [...document.querySelectorAll('[data-th]')];
+bilingual.forEach(el => el.dataset.en = el.textContent);
+
+const text = (en, th) => root.lang === 'th' ? th : en;
+function remember(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* Preferences are optional. */ }
+}
+function sync() {
+  const dark = root.dataset.theme === 'dark';
+  lang.lang = text('th', 'en');
+  lang.setAttribute('aria-label', text('เปลี่ยนเป็นภาษาไทย', 'Switch to English'));
+  one('#language span').textContent = text('TH', 'EN');
+  one('nav').setAttribute('aria-label', text('Main','เมนูหลัก'));
+  theme.setAttribute('aria-label', dark ? text('Use light mode','ใช้โหมดสว่าง') : text('Use dark mode','ใช้โหมดมืด'));
+  one('#theme use').setAttribute('href', dark ? '#sun' : '#moon');
+  one('#dismiss').setAttribute('aria-label', text('Close','ปิด'));
+  one('.stage img').alt = text('An orange O sculpted from 80 twisting slices','ตัว O สีส้มสามมิติประกอบจากแผ่นโค้ง 80 ชิ้น');
+  one('#spin').setAttribute('aria-label', text('Drag to rotate or press to spin the O', 'ลากเพื่อหมุน หรือกดปุ่มนี้เพื่อหมุนตัว O'));
+  for (const el of bilingual) el.textContent = el.dataset[root.lang];
+}
+try { if(localStorage.language === 'th') root.lang='th'; } catch {}
+lang.addEventListener('click', () => {
+  root.lang = text('th', 'en');
+  remember('language',root.lang);
+  sync();
+});
+theme.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  remember('theme',root.dataset.theme);
+  sync();
+});
+sync();
+one('.settings').hidden = false;
+
+const projects = {
+  inpatient: {
+    images: [
+      ['02-home-dashboard.png', 'Dashboard', 'หน้าหลัก'],
+      ['04-reports.png', 'Reports', 'รายงาน'],
+      ['05-bed-occupancy.png', 'Occupancy', 'ครองเตียง']
+    ],
+    stack: 'Next.js · React · FastAPI · PostgreSQL · Docker',
+    copy: [
+      ['Ward teams record totals for three shifts a day. A reviewer can return a shift for correction before its numbers reach the daily report.',
+       'ทีมประจำหอผู้ป่วยบันทึกยอดรวมวันละสามเวร ผู้ตรวจสอบส่งกลับให้แก้ไขได้ก่อนนำตัวเลขไปใช้ในรายงานประจำวัน'],
+      ['The Thai interface saves drafts and exports reports to PDF and Excel. All data shown here is synthetic.',
+       'หน้าจอภาษาไทยบันทึกแบบร่างและส่งออกรายงานเป็น PDF และ Excel ได้ ข้อมูลในภาพทั้งหมดเป็นข้อมูลสมมติ']
+    ]
+  },
+  handvox: {
+    stack: 'Python · OpenCV · MediaPipe · TCN',
+    copy: [
+      ['HandVox reads 30 frames at a time from a webcam to recognize 17 Thai signs. Users can edit the recognized words, put them together and play the phrase aloud.',
+       'HandVox อ่านภาพจากเว็บแคมครั้งละ 30 เฟรม เพื่อรู้จำภาษามือไทย 17 ท่า ผู้ใช้แก้ไขคำที่ได้ เรียงเป็นประโยค แล้วกดฟังเสียงอ่านได้'],
+      ['This Windows prototype is for learning and experimentation. For emergencies or critical conversations, use a qualified interpreter.',
+       'ต้นแบบบน Windows นี้ใช้เพื่อการเรียนรู้และทดลอง ในเหตุฉุกเฉินหรือการสนทนาที่มีความสำคัญ ควรใช้ล่ามภาษามือที่มีคุณสมบัติเหมาะสม']
+    ],
+    alt: ['An illustration of the hand landmarks used for tracking','ภาพประกอบจุดติดตามตำแหน่งบนมือ']
+  },
+  feoc: {
+    stack: 'Thai localization · Minecraft 1.21.1 · NeoForge',
+    copy: [
+      ['A Thai resource pack for the Forbidden Engine of Conquest modpack. The translation lives in a separate pack, so players can switch it on from the game’s resource menu.',
+       'ชุดแปลภาษาไทยสำหรับม็อดแพ็ก Forbidden Engine of Conquest แยกคำแปลไว้ใน Resource Pack เพื่อให้ผู้เล่นเลือกเปิดใช้จากเมนูในเกมได้'],
+      ['The release page includes the downloadable pack. The voxel landscape above is an original illustration for this project.',
+       'ดาวน์โหลดชุดภาษาได้จากหน้าเผยแพร่ ภาพทิวทัศน์แบบว็อกเซลด้านบนเป็นภาพประกอบที่สร้างขึ้นสำหรับผลงานนี้']
+    ],
+    alt: ['Voxel illustration of a Thai temple beside a river','ภาพประกอบวัดไทยริมแม่น้ำแบบว็อกเซล']
+  }
+};
+const modal = one('#case');
+const viewer = one('#case-image');
+const choices = one('#choices');
+function showProject(link) {
+  const key = link.dataset.project;
+  const entry = projects[key];
+  one('#case-name').textContent = link.querySelector('h3').textContent;
+  one('#story').replaceChildren(...entry.copy.map(pair=>{
+    const p=document.createElement('p');
+    p.textContent=text(...pair);
+    return p;
+  }));
+  one('#stack').textContent = entry.stack;
+  one('#source').href = link.href;
+  one('#release').hidden = key !== 'feoc';
+  choices.replaceChildren();
+  choices.hidden = !entry.images;
+  if (entry.images) {
+    viewer.style.aspectRatio='1440/1000';
+    for (const [filename,en,th] of entry.images) {
+      const button = document.createElement('button');
+      button.textContent=text(en,th);
+      button.addEventListener('click',()=>{
+        for (const el of choices.children) el.setAttribute('aria-pressed',String(el===button));
+        viewer.src='assets/reports/'+filename;
+        viewer.alt=button.textContent+text(' with synthetic ward data',' แสดงข้อมูลหอผู้ป่วยสมมติ');
+      });
+      choices.append(button);
+    }
+    choices.firstElementChild.click();
+  } else {
+    viewer.style.aspectRatio='1200/780';
+    viewer.src=link.querySelector('img').src;
+    viewer.alt=text(...entry.alt);
+  }
+  modal.showModal();
+  modal.scrollTop = 0;
+}
+if (typeof modal.showModal === 'function') {
+  document.querySelectorAll('[data-project]').forEach(link=>{
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click',e=>{
+      if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey) return;
+      e.preventDefault();
+      showProject(link);
+    });
+  });
+}
+one('#dismiss').addEventListener('click',()=>modal.close());
+modal.addEventListener('click',e=>{
+  const {left,top,right,bottom}=modal.getBoundingClientRect();
+  if (e.target===modal && (e.clientX<left||e.clientX>right||e.clientY<top||e.clientY>bottom)) modal.close();
+});
+
+// Keep the still image until the first interaction. No idle animation loop.
+function sculpture() {
+  const stage=one('.stage'), canvas=stage.querySelector('canvas'), spin=one('#spin');
+  let tilt=.75, angle=.6, phase=-.4, drag, frame, draw;
+  function render() {
+    if (!draw) return;
+    draw(tilt,angle,phase);
+    stage.classList.add('live');
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    drag=null;
+  }
+  function turnBy(delta) {
+    stop();
+    const from=phase, startAngle=angle, pitch=tilt, start=performance.now();
+    function step(now) {
+      const k=reduced.matches ? 1 : Math.max(0,Math.min(1,(now-start)/870));
+      const t=1-(1-k)**3;
+      phase=from+delta*t;
+      angle=startAngle+(.6-startAngle)*t+Math.sin(t*Math.PI)*delta*.21;
+      tilt=pitch+(.75-pitch)*t+Math.sin(t*Math.PI)*.27;
+      render();
+      if(k<1) frame=requestAnimationFrame(step);
+    }
+    step(start);
+  }
+  function fallback() {
+    stop();
+    stage.classList.remove('live','enabled');
+    spin.hidden=true;
+    draw=null;
+  }
+  canvas.addEventListener('webglcontextlost',fallback);
+  try {
+    if(!window.WebGL2RenderingContext) return;
+    canvas.width=canvas.height=Math.min(1120, Math.ceil(stage.clientWidth*Math.max(1.7,devicePixelRatio)));
+    draw=makeRing(canvas);
+  } catch { fallback(); }
+  if(!draw) return;
+  spin.hidden=false;
+  stage.classList.add('enabled');
+  spin.addEventListener('click',()=>turnBy(Math.PI*.85));
+  spin.addEventListener('keydown',e=>{
+    if(['ArrowLeft','ArrowRight'].includes(e.key)){
+      e.preventDefault();
+      turnBy(e.key==='ArrowLeft'?-.8:.8);
+    }
+  });
+  stage.addEventListener('pointerdown',e=>{
+    if(!draw||!e.isPrimary||e.button!==0) return;
+    stop();
+    stage.setPointerCapture(e.pointerId);
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,tilt,angle,phase,at:e.timeStamp,speed:0,last:e.clientX};
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id) return;
+    const scale=5/stage.clientWidth;
+    phase=drag.phase+(e.clientX-drag.x)*scale;
+    angle=drag.angle-(e.clientX-drag.x)*scale*.46;
+    tilt=Math.max(-1.28,Math.min(1.28,drag.tilt+(e.clientY-drag.y)*scale*.56));
+    drag.speed=(e.clientX-drag.last)*scale/Math.max(10,e.timeStamp-drag.at);
+    drag.at=e.timeStamp;
+    drag.last=e.clientX;
+    cancelAnimationFrame(frame);
+    frame=requestAnimationFrame(render);
+  });
+  stage.addEventListener('pointerup',e=>{
+    if(!drag||e.pointerId!==drag.id) return;
+    const moved=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4;
+    const delta=e.timeStamp-drag.at>90 ? 0 : Math.max(-1.3,Math.min(1.3,drag.speed*120));
+    stop();
+    if(!moved) turnBy(Math.PI*.85);
+    else if(!reduced.matches && Math.abs(delta)>.01) turnBy(delta);
+    else render();
+  });
+  stage.addEventListener('pointercancel',stop);
+}
+sculpture();

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orange — Full-stack developer</title>
+  <meta name="description" content="Selected work by Orange (ORange11em). Thai hospital reporting, webcam sign recognition and game localization.">
+  <link rel="canonical" href="https://orange11em.github.io/">
+  <meta property="og:title" content="Orange — Full-stack developer">
+  <meta property="og:description" content="Software for people who use Thai at work, in conversation and in games.">
+  <meta property="og:image" content="https://orange11em.github.io/assets/share.png">
+  <meta property="og:url" content="https://orange11em.github.io/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="assets/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      if (localStorage.theme === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <script defer src="ring.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+  <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+  <symbol id="rotate" viewBox="0 0 30 24"><path d="M12 17C6 16.5 2 14 2 11s5.8-5.6 13-5.6S28 8 28 11c0 2.5-3.6 4.7-8.5 5.5M9 13l4 4-4 3"/></symbol>
+</svg>
+<a class="skip" href="#work" data-th="ข้ามไปดูผลงาน">Skip to work</a>
+<header class="wrap">
+  <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="34" height="34">ORange11em</a>
+  <nav aria-label="Main">
+    <a href="#work" data-th="ผลงาน">Work</a>
+    <a href="#about" data-th="เกี่ยวกับ">About</a>
+    <a href="https://github.com/ORange11em">GitHub <svg aria-hidden="true"><use href="#ne"/></svg></a>
+  </nav>
+  <div class="settings" hidden>
+    <button type="button" id="language" lang="th" aria-label="เปลี่ยนเป็นภาษาไทย"><svg aria-hidden="true"><use href="#world"/></svg><span>TH</span></button>
+    <button type="button" id="theme" aria-label="Switch to dark mode"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  <section id="intro" aria-labelledby="hello">
+    <div class="intro-copy">
+      <p class="eyebrow" lang="en">Full-stack developer</p>
+      <h1 id="hello"><span data-th="สวัสดี ฉันชื่อ">Hi, I’m</span><br><span lang="en">Orange<span class="dot">.</span></span></h1>
+      <p class="lead" data-th="ฉันทำซอฟต์แวร์สำหรับคนใช้ภาษาไทย ตั้งแต่ระบบรายงานในโรงพยาบาล ไปจนถึงเครื่องมือช่วยฝึกภาษามือ">I build software for Thai speakers, from hospital reporting tools to sign language prototypes.</p>
+      <a class="pill" href="#work"><span data-th="ดูผลงาน">View work</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+    <figure class="sculpture">
+      <div class="stage">
+        <img src="assets/orbit.webp" alt="An orange O sculpted from 80 twisting slices" width="1180" height="1180" fetchpriority="high">
+        <canvas width="960" height="960" aria-hidden="true"></canvas>
+      </div>
+      <figcaption>
+        <button type="button" id="spin" hidden><svg aria-hidden="true"><use href="#rotate"/></svg><span data-th="ลากเพื่อหมุน">Drag to rotate</span></button>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="work" aria-labelledby="selected">
+    <div class="section-bar">
+      <h2 id="selected" data-th="ผลงานที่คัดมา">Selected work</h2>
+      <a class="line-link" href="https://github.com/ORange11em?tab=repositories"><span data-th="ดูทั้งหมดบน GitHub">All repositories</span> <svg aria-hidden="true"><use href="#ne"/></svg></a>
+    </div>
+    <div class="gallery">
+      <article>
+        <a data-project="inpatient" href="https://github.com/ORange11em/inpatient-report-showcase">
+          <div class="cover reports"><div class="window"><i></i><img src="assets/reports/02-home-dashboard.png" width="1440" height="1000" alt=""></div></div>
+          <div class="caption"><h3>Inpatient Reporting</h3><svg aria-hidden="true"><use href="#ne"/></svg></div>
+          <p data-th="เว็บแอปสำหรับทีมโรงพยาบาล">Healthcare web app</p>
+        </a>
+      </article>
+      <article>
+        <a data-project="handvox" href="https://github.com/ORange11em/New-Hand-Sign-Translator-TH-">
+          <div class="cover"><img src="assets/handvox.svg" alt="" width="1200" height="780"></div>
+          <div class="caption"><h3>HandVox</h3><svg aria-hidden="true"><use href="#ne"/></svg></div>
+          <p data-th="ต้นแบบรู้จำภาษามือไทยผ่านกล้อง">Thai sign recognition</p>
+        </a>
+      </article>
+      <article>
+        <a data-project="feoc" href="https://github.com/ORange11em/FEOC-Thai-ResourcePack">
+          <div class="cover"><img src="assets/landscape.webp" alt="" width="1200" height="780"></div>
+          <div class="caption"><h3>FEOC Thai</h3><svg aria-hidden="true"><use href="#ne"/></svg></div>
+          <p data-th="ชุดแปลเกมเป็นภาษาไทย">Game localization</p>
+        </a>
+      </article>
+    </div>
+  </section>
+  <section id="about" aria-labelledby="about-title">
+    <div>
+      <h2 id="about-title" data-th="เกี่ยวกับฉัน">About me</h2>
+      <p data-th="ฉันสนใจว่าภาษาไทยทำงานบนหน้าจอต่าง ๆ อย่างไร ตั้งแต่การวางตัวเลขให้อ่านเทียบกันง่ายในรายงาน ไปจนถึงการเลือกคำแปลที่พอดีกับเมนูเกม">I care about how Thai works on screen. Sometimes that means lining up numbers so hospital teams can compare shifts. Sometimes it means finding a translation short enough to fit a game menu.</p>
+    </div>
+    <dl>
+      <div><dt>Frontend</dt><dd>React, Next.js, JavaScript</dd></div>
+      <div><dt>Backend</dt><dd>FastAPI, PostgreSQL, Docker</dd></div>
+      <div><dt data-th="งานด้านภาพ">Vision</dt><dd>Python, OpenCV, MediaPipe</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="https://github.com/ORange11em"><img src="assets/mark.svg" alt="" width="28" height="28">ORange11em <svg aria-hidden="true"><use href="#ne"/></svg></a>
+  <a class="line-link" href="#top"><span data-th="กลับขึ้นด้านบน">Back to top</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+</footer>
+<dialog id="case" aria-labelledby="case-name">
+  <div class="case-bar">
+    <h2 id="case-name" lang="en"></h2>
+    <button type="button" id="dismiss" autofocus aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="case-inner">
+    <img id="case-image" alt="">
+    <div id="choices" hidden></div>
+    <div id="story"></div>
+    <p id="stack" lang="en"></p>
+    <div class="actions">
+      <a class="pill" id="source"><span data-th="เปิดบน GitHub">View on GitHub</span><svg aria-hidden="true"><use href="#ne"/></svg></a>
+      <a class="line-link" id="release" href="https://github.com/ORange11em/FEOC-Thai-ResourcePack/releases/tag/v1.1.0" hidden><span data-th="รุ่น 1.1.0">Release 1.1.0</span><svg aria-hidden="true"><use href="#ne"/></svg></a>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
