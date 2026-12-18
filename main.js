@@ -19,6 +19,8 @@ function sync() {
   theme.setAttribute('aria-label', dark ? text('Use light mode','ใช้โหมดสว่าง') : text('Use dark mode','ใช้โหมดมืด'));
   one('#theme use').setAttribute('href', dark ? '#sun' : '#moon');
   one('#dismiss').setAttribute('aria-label', text('Close','ปิด'));
+  one('#replay').setAttribute('aria-label',text('Replay motion','เล่นการเคลื่อนไหวซ้ำ'));
+  one('.presets').setAttribute('aria-label',text('Motion curve','รูปแบบการเคลื่อนไหว'));
   one('.stage img').alt = text('An orange O sculpted from 80 twisting slices','ตัว O สีส้มสามมิติประกอบจากแผ่นโค้ง 80 ชิ้น');
   one('#spin').setAttribute('aria-label', text('Drag to rotate or press to spin the O', 'ลากเพื่อหมุน หรือกดปุ่มนี้เพื่อหมุนตัว O'));
   for (const el of bilingual) el.textContent = el.dataset[root.lang];
@@ -36,6 +38,55 @@ theme.addEventListener('click', () => {
 });
 sync();
 one('.settings').hidden = false;
+
+// Generate the plotted curve and its playhead from the same timing function.
+function motionStudy() {
+  const curves = {
+    linear: t => t,
+    ease: t => 1 - (1 - t) ** 3,
+    spring: t => 1 - Math.exp(-6*t) * (Math.cos(15*t) + .4*Math.sin(15*t))
+  };
+  const marker = one('.playhead');
+  const buttons = document.querySelectorAll('[data-curve]');
+  let selected = 'spring', frame;
+  const y = t => t === 1 ? 60 : (164 - 104*curves[selected](t)).toFixed(2);
+  function position(t) {
+    marker.setAttribute('cx', 16+448*t);
+    marker.setAttribute('cy', y(t));
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    position(1);
+  }
+  function play() {
+    stop();
+    if (reduced.matches) return;
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min(1, Math.max(0,(now-start)/1150));
+      position(t);
+      if (t < 1) frame = requestAnimationFrame(tick);
+    }
+    tick(start);
+  }
+  function plot() {
+    const points = Array.from({length:225}, (_,i) => (16+2*i)+','+y(i/224));
+    one('.curve').setAttribute('d','M'+points.join(' '));
+    one('.hatching').setAttribute('d',points.filter((_,i)=>i%4===0).map(p=>'M'+p+'V164').join(''));
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.curve === selected));
+    for (const note of document.querySelectorAll('[data-note]')) note.hidden = note.dataset.note !== selected;
+  }
+  for (const button of buttons) button.addEventListener('click',()=>{
+    selected = button.dataset.curve;
+    plot();
+    play();
+  });
+  one('#replay').addEventListener('click',play);
+  reduced.addEventListener('change',stop);
+  plot();
+  one('.motion-controls').hidden = false;
+}
+motionStudy();
 
 const projects = {
   inpatient: {
