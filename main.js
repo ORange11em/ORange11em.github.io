@@ -23,6 +23,8 @@ function sync() {
   one('.presets').setAttribute('aria-label',text('Motion curve','รูปแบบการเคลื่อนไหว'));
   one('.stage img').alt = text('An orange O sculpted from 80 twisting slices','ตัว O สีส้มสามมิติประกอบจากแผ่นโค้ง 80 ชิ้น');
   one('#spin').setAttribute('aria-label', text('Drag to rotate or press to spin the O', 'ลากเพื่อหมุน หรือกดปุ่มนี้เพื่อหมุนตัว O'));
+  const ocscStage = one('.ocsc-stage');
+  if (ocscStage) ocscStage.setAttribute('aria-label', text('View OCSC Prep Studio screenshots', 'ดูภาพหน้าจอ OCSC Prep Studio'));
   for (const el of bilingual) el.textContent = el.dataset[root.lang];
 }
 try { if(localStorage.language === 'th') root.lang='th'; } catch {}
@@ -89,6 +91,25 @@ function motionStudy() {
 motionStudy();
 
 const projects = {
+  ocsc: {
+    title: 'OCSC Prep Studio',
+    demo: 'https://ocsc-prep-studio.cloud.run',
+    folder: 'ocsc',
+    ratio: '1280/850',
+    imageContext: [' from OCSC Prep Studio', ' จากเว็บแอป OCSC Prep Studio'],
+    images: [
+      ['dashboard.png', 'Dashboard', 'แดชบอร์ด'],
+      ['arena.png', 'Exam arena', 'สนามฝึกสอบ'],
+      ['dark.png', 'Dark mode', 'โหมดมืด']
+    ],
+    stack: 'JavaScript · Node.js · Firebase Auth · Firestore · Cloud Run · Supabase',
+    copy: [
+      ['OCSC Prep Studio is a Thai-language web app for Thailand’s civil service Part A exam (ก.พ. ภาค ก.). It tracks pass criteria separately across Analytical Thinking, English and six Thai statutes without averaging scores.',
+       'OCSC Prep Studio เป็นเว็บแอปเตรียมสอบ ก.พ. ภาค ก. ครบทั้ง 3 วิชา (คิดวิเคราะห์ อังกฤษ และกฎหมาย 6 ฉบับ) โดยคำนวณเกณฑ์ผ่านแยกแต่ละวิชาตามกติกาจริงไม่นำคะแนนมาเฉลี่ยรวม'],
+      ['Every question separates true mastery from lucky guesses, explains distractor traps and schedules 1 / 3 / 7-day spaced-repetition drills. Runs offline locally or syncs across devices via Firebase and Cloud Run.',
+       'ทุกข้อแยกผลถูกจริงกับเสี่ยงเดา อธิบายรหัสกับดักของช้อยส์หลอก และจัดคิวทวนซ้ำ 1 / 3 / 7 วัน ใช้งานแบบออฟไลน์ในเครื่องหรือซิงก์ข้ามอุปกรณ์ผ่าน Firebase และ Cloud Run ได้']
+    ]
+  },
   ledger: {
     folder: 'ledger',
     ratio: '1280/850',
@@ -150,7 +171,7 @@ const choices = one('#choices');
 function showProject(link) {
   const key = link.dataset.project;
   const entry = projects[key];
-  one('#case-name').textContent = link.querySelector('h3').textContent;
+  one('#case-name').textContent = entry.title || link.querySelector('h3').textContent;
   one('#story').replaceChildren(...entry.copy.map(pair=>{
     const p=document.createElement('p');
     p.textContent=text(...pair);
@@ -158,6 +179,9 @@ function showProject(link) {
   }));
   one('#stack').textContent = entry.stack;
   one('#source').href = link.href;
+  const demo = one('#demo');
+  demo.hidden = !entry.demo;
+  if (entry.demo) demo.href = entry.demo;
   one('#release').hidden = key !== 'feoc';
   choices.replaceChildren();
   one('#screenshots').hidden = !entry.images;
