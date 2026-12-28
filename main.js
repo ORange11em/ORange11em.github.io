@@ -165,20 +165,99 @@ const projects = {
     alt: ['Voxel illustration of a Thai temple beside a river','ภาพประกอบวัดไทยริมแม่น้ำแบบว็อกเซล']
   }
 };
+const certificates = {
+  aucc: {
+    image: 'assets/certificates/aucc-2026-yolov11m.webp',
+    pdf: 'assets/certificates/aucc-2026-yolov11m.pdf',
+    ratio: '1600/1131',
+    title: [
+      'Innovation Research Presentation Award (Good Level) — AUCC 2026',
+      'รางวัลการนำเสนอบทความวิจัยแบบนวัตกรรม ระดับดี (Good) — AUCC2026'
+    ],
+    meta: [
+      '14th Asia Undergraduate Conference on Computing (AUCC 2026) · Feb 4–6, 2026 · Article ID: I-INN-0003',
+      'การประชุมวิชาการระดับปริญญาตรีด้านคอมพิวเตอร์ภูมิภาคเอเชีย ครั้งที่ 14 (AUCC2026) · 4–6 กุมภาพันธ์ 2569 · Article ID: I-INN-0003'
+    ],
+    copy: [
+      [
+        'Awarded Good Level for the innovation research paper "Applying YOLOv11m for Real-Time Rice Leaf Disease Detection" (Article ID: I-INN-0003) presented at the 14th Asia Undergraduate Conference on Computing (AUCC 2026), Rambhai Barni Rajabhat University, February 4–6, 2026.',
+        'รางวัลการนำเสนอบทความวิจัยแบบนวัตกรรม ระดับดี (Good) จากบทความเรื่อง "การประยุกต์ใช้โมเดล YOLOv11m สำหรับการตรวจจับโรคในใบข้าวแบบเรียลไทม์" (Article ID: I-INN-0003) ในการประชุมวิชาการระดับปริญญาตรีด้านคอมพิวเตอร์ภูมิภาคเอเชีย ครั้งที่ 14 ณ มหาวิทยาลัยราชภัฏรำไพพรรณี (4–6 กุมภาพันธ์ 2569)'
+      ]
+    ],
+    alt: [
+      'Innovation Research Presentation Award (Good Level) — AUCC 2026 certificate',
+      'เกียรติบัตรรางวัลการนำเสนอบทความวิจัยแบบนวัตกรรม ระดับดี (Good) — AUCC2026'
+    ]
+  },
+  aipass: {
+    image: 'assets/certificates/aipass-gemini-enterprise.webp',
+    pdf: 'assets/certificates/aipass-gemini-enterprise.pdf',
+    ratio: '1600/1131',
+    title: [
+      'TH Ai PASSPORT — AiPASS & Gemini Enterprise Qualification',
+      'TH Ai PASSPORT — ผ่านการเรียนรู้ระบบ AiPASS พร้อมรับสิทธิ์ Gemini Enterprise'
+    ],
+    meta: [
+      'Office of the National Digital Economy and Society Commission (BDE) · Nov 6, 2026',
+      'สำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ (BDE) · 6 พฤศจิกายน 2569'
+    ],
+    copy: [
+      [
+        'Completed learning and score accumulation through the TH Ai PASSPORT AiPASS system and qualified for Gemini Enterprise access, issued by the Office of the National Digital Economy and Society Commission (BDE) on November 6, 2026.',
+        'ผ่านการเรียนรู้และสะสมคะแนนผ่านระบบ AiPASS ภายใต้โครงการ TH Ai PASSPORT พร้อมรับสิทธิ์การใช้งาน Gemini Enterprise ออกให้โดยสำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ (BDE) ณ วันที่ 6 พฤศจิกายน 2569'
+      ]
+    ],
+    alt: [
+      'TH Ai PASSPORT — AiPASS and Gemini Enterprise Qualification certificate',
+      'ประกาศนียบัตร TH Ai PASSPORT — ผ่านการเรียนรู้ระบบ AiPASS พร้อมรับสิทธิ์ Gemini Enterprise'
+    ]
+  },
+  fundamentals: {
+    image: 'assets/certificates/thai-passport-ai-fundamentals.webp',
+    pdf: 'assets/certificates/thai-passport-ai-fundamentals.pdf',
+    ratio: '1600/1200',
+    title: [
+      'AI Fundamentals: Opening the World of AI to Life and Work (TH Ai PASSPORT)',
+      'พื้นฐาน AI: เปิดโลก AI สู่โอกาสใหม่ในชีวิตและงาน (TH Ai PASSPORT)'
+    ],
+    meta: [
+      'Office of the National Digital Economy and Society Commission (BDE) · Sep 6, 2026',
+      'สำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ (BDE) · 6 กันยายน 2569'
+    ],
+    copy: [
+      [
+        'Completed the online training course "AI Fundamentals: Opening the World of AI to Life and Work" under the TH Ai PASSPORT program, issued by the Office of the National Digital Economy and Society Commission (BDE) on September 6, 2026.',
+        'ผ่านการอบรมด้วยระบบการเรียนออนไลน์ในบทเรียน "พื้นฐาน AI: เปิดโลก AI สู่โอกาสใหม่ในชีวิตและงาน" ภายใต้โครงการ TH Ai PASSPORT โดยสำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ (BDE) ณ วันที่ 6 กันยายน 2569'
+      ]
+    ],
+    alt: [
+      'AI Fundamentals: Opening the World of AI to Life and Work (TH Ai PASSPORT) certificate',
+      'ประกาศนียบัตร พื้นฐาน AI: เปิดโลก AI สู่โอกาสใหม่ในชีวิตและงาน (TH Ai PASSPORT)'
+    ]
+  }
+};
 const modal = one('#case');
 const viewer = one('#case-image');
 const choices = one('#choices');
 function showProject(link) {
   const key = link.dataset.project;
   const entry = projects[key];
-  one('#case-name').textContent = entry.title || link.querySelector('h3').textContent;
+  const caseName = one('#case-name');
+  caseName.lang = 'en';
+  caseName.textContent = entry.title || link.querySelector('h3').textContent;
   one('#story').replaceChildren(...entry.copy.map(pair=>{
     const p=document.createElement('p');
     p.textContent=text(...pair);
     return p;
   }));
-  one('#stack').textContent = entry.stack;
-  one('#source').href = link.href;
+  const stack = one('#stack');
+  stack.lang = 'en';
+  stack.textContent = entry.stack;
+  const source = one('#source');
+  source.hidden = false;
+  source.href = link.href;
+  one('#cert-pdf').hidden = true;
+  one('#cert-image').hidden = true;
   const demo = one('#demo');
   demo.hidden = !entry.demo;
   if (entry.demo) demo.href = entry.demo;
@@ -207,6 +286,36 @@ function showProject(link) {
   modal.showModal();
   modal.scrollTop = 0;
 }
+function showCertificate(link) {
+  const entry = certificates[link.dataset.cert];
+  const caseName = one('#case-name');
+  caseName.lang = root.lang;
+  caseName.textContent = text(...entry.title);
+  viewer.style.aspectRatio = entry.ratio;
+  viewer.src = entry.image;
+  viewer.alt = text(...entry.alt);
+  choices.replaceChildren();
+  one('#screenshots').hidden = true;
+  one('#story').replaceChildren(...entry.copy.map(pair => {
+    const p = document.createElement('p');
+    p.textContent = text(...pair);
+    return p;
+  }));
+  const stack = one('#stack');
+  stack.lang = root.lang;
+  stack.textContent = text(...entry.meta);
+  one('#source').hidden = true;
+  one('#demo').hidden = true;
+  one('#release').hidden = true;
+  const certPdf = one('#cert-pdf');
+  certPdf.hidden = false;
+  certPdf.href = entry.pdf;
+  const certImage = one('#cert-image');
+  certImage.hidden = false;
+  certImage.href = entry.image;
+  modal.showModal();
+  modal.scrollTop = 0;
+}
 if (typeof modal.showModal === 'function') {
   document.querySelectorAll('[data-project]').forEach(link=>{
     link.setAttribute('aria-haspopup','dialog');
@@ -214,6 +323,14 @@ if (typeof modal.showModal === 'function') {
       if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey) return;
       e.preventDefault();
       showProject(link);
+    });
+  });
+  document.querySelectorAll('[data-cert]').forEach(link=>{
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click',e=>{
+      if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey) return;
+      e.preventDefault();
+      showCertificate(link);
     });
   });
 }
